@@ -56,8 +56,7 @@ const sections = Array.from(document.querySelectorAll('section[id]'));
 const navLinks = document.querySelectorAll('nav a[href^="#"]');
 const headerEl = document.querySelector('header');
 
-// Positions mises en cache : les relire a chaque scroll forcait un recalcul
-// de layout (offsetHeight/offsetTop) a chaque frame.
+
 let navOffsets = [];
 let docHeight  = 0;
 
@@ -84,7 +83,6 @@ function updateNav() {
   });
 }
 
-// rAF : au plus un calcul par frame, meme si le scroll emet plus souvent
 let navTicking = false;
 function onNavScroll() {
   if (navTicking) return;
