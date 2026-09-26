@@ -7,6 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <noscript>
+    <style>
+      /* Sans JS, IntersectionObserver ne passe jamais : on annule l'etat initial masque */
+      .fade-in { opacity: 1; transform: none; }
+    </style>
+  </noscript>
   <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
 
   <style>
@@ -16,7 +22,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       text-decoration: none;
       font-size: 0.9em;
       letter-spacing: 1px;
@@ -31,7 +37,7 @@
 
     .project-hero {
       padding: 2rem 0 3rem;
-      border-bottom: 1px solid var(--fg-dimmer);
+      border-bottom: 1px solid var(--line);
     }
     .project-hero-pre {
       font-size: 0.8em;
@@ -55,7 +61,7 @@
       flex-wrap: wrap;
       margin-bottom: 1.5rem;
       font-size: 0.85em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
     }
     .project-meta span { color: var(--fg-dim); }
     
@@ -81,7 +87,7 @@
     }
     .project-content h2::before {
       content: '// ';
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
     }
     .project-content p { margin-bottom: 1.5rem; }
     
@@ -97,14 +103,14 @@
     
     .project-image {
       width: 100%;
-      border: 1px solid var(--fg-dimmer);
+      border: 1px solid var(--line);
       margin: 2rem 0;
       background: rgba(255,255,255,0.02);
     }
 
     /* ########## Bloc adresse .onion ########## */
     .onion-block {
-      border: 1px solid var(--fg-dimmer);
+      border: 1px solid var(--line);
       background: var(--bg2);
       padding: 1.25rem 1.5rem;
       margin: 2rem 0;
@@ -146,18 +152,18 @@
     }
     .onion-note {
       font-size: 0.75em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       margin-top: 4px;
     }
 
     /* ########## Schéma architecture Tor ########## */
     .tor-schema {
-      border: 1px solid var(--fg-dimmer);
+      border: 1px solid var(--line);
       background: var(--bg2);
       padding: 2rem 1.5rem;
       margin: 2rem 0;
       font-size: 0.82em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       overflow-x: auto;
     }
     .tor-schema-inner {
@@ -170,7 +176,7 @@
       min-width: 560px;
     }
     .tor-node {
-      border: 1px solid var(--fg-dimmer);
+      border: 1px solid var(--line);
       padding: 0.5rem 0.85rem;
       text-align: center;
       line-height: 1.4;
@@ -183,12 +189,12 @@
     }
     .tor-node-sub {
       font-size: 0.85em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
     }
     .tor-node.red-border { border-color: var(--red-dim); }
     .tor-node.red-border .tor-node-title { color: var(--red); }
     .tor-arrow {
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       font-size: 0.9em;
       padding: 0 0.2rem;
       white-space: nowrap;
@@ -197,13 +203,13 @@
     .tor-arrow-label {
       display: block;
       font-size: 0.78em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       text-align: center;
     }
     .tor-schema-caption {
       text-align: center;
       font-size: 0.78em;
-      color: var(--fg-dimmer);
+      color: var(--fg-muted);
       margin-top: 1.25rem;
       letter-spacing: 1px;
     }

@@ -5,10 +5,12 @@
   --bg2:      #0f0f0f;
   --fg:       #c8c8c8;
   --fg-dim:   #bebebe;
-  --fg-dimmer:#333;
+  --fg-muted: #8a8a8a;
+  --line:     #3a3a3a;
   --accent:   #e8e8e8;
-  --red:      #c0392b;
+  --red:      #e05a4a;
   --red-dim:  #7a2018;
+  --red-soft: #b4564a;
   --green:    #27ae60;
   --green-dim:#1a6b3c;
   --amber:    #d4a017;
@@ -22,7 +24,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* font-size: 120% scale les valeurs rem ; --base couvre les em */
-html { scroll-behavior: smooth; font-size: 120%; }
+html {
+  scroll-behavior: smooth;
+  font-size: 120%;
+  /* hauteur du header sticky : evite que les ancres passent dessous */
+  scroll-padding-top: 6rem;
+}
 
 body {
   background: var(--bg);
@@ -43,14 +50,13 @@ body::before {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0,0,0,0.07) 2px,
-    rgba(0,0,0,0.07) 4px
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
   );
   pointer-events: none;
   z-index: 9999;
 }
 
-/* SVG feTurbulence génère le grain ; la div est 200% pour permettre les décalages sans bord blanc */
 body::after {
   content: '';
   position: fixed;
@@ -63,7 +69,7 @@ body::after {
   animation: grain 0.5s steps(1) infinite;
 }
 
-/* steps(1) : mouvement instantané frame par frame, pas de fondu — donne l'effet statique */
+
 @keyframes grain {
   0%  { transform: translate(0,0); }
   20% { transform: translate(-2%,-3%); }
@@ -86,7 +92,7 @@ body::after {
 /* ##### HEADER / NAV ##### */
 
 header {
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
   padding: 1.5rem 0;
   position: sticky;
   top: 0;
@@ -120,7 +126,7 @@ header {
 nav { display: flex; flex-wrap: wrap; }
 
 nav a {
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   text-decoration: none;
   font-size: 0.8em;
   padding: 4px 9px;
@@ -132,13 +138,13 @@ nav a {
 
 nav a:hover, nav a.active {
   color: var(--accent);
-  border-color: var(--fg-dimmer);
+  border-color: var(--line);
   background: rgba(255,255,255,0.03);
 }
 
 /* Crochets [nav] injectés en CSS pour ne pas polluer le HTML */
-nav a::before { content: '['; color: var(--red-dim); margin-right: 1px; }
-nav a::after  { content: ']'; color: var(--red-dim); margin-left:  1px; }
+nav a::before { content: '['; color: var(--red-soft); margin-right: 1px; }
+nav a::after  { content: ']'; color: var(--red-soft); margin-left:  1px; }
 
 /* ##### SECTIONS ##### */
 
@@ -146,7 +152,7 @@ main { padding: 0 0 5rem; }
 
 section {
   padding: 3.5rem 0;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
 }
 
 section:last-child { border-bottom: none; }
@@ -162,6 +168,7 @@ section:last-child { border-bottom: none; }
   font-family: var(--vt);
   font-size: clamp(31px, 3.6vw, 46px);
   color: var(--accent);
+  font-weight: normal;
   letter-spacing: 3px;
   text-transform: uppercase;
   line-height: 1;
@@ -170,7 +177,7 @@ section:last-child { border-bottom: none; }
 .section-line {
   flex: 1;
   height: 1px;
-  background: var(--fg-dimmer);
+  background: var(--line);
 }
 
 .section-num {
@@ -183,7 +190,7 @@ section:last-child { border-bottom: none; }
 
 #hero {
   padding: 4.5rem 0 3.5rem;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-pre {
@@ -253,11 +260,11 @@ section:last-child { border-bottom: none; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   text-decoration: none;
   font-size: 0.82em;
   padding: 7px 15px;
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
   transition: all 0.15s;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -295,7 +302,7 @@ section:last-child { border-bottom: none; }
   text-transform: uppercase;
   margin-bottom: 0.85rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
 }
 
 .about-block ul { list-style: none; }
@@ -326,7 +333,7 @@ section:last-child { border-bottom: none; }
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--fg-dimmer);
+  background: var(--line);
   transform: translateX(-50%);
 }
 
@@ -357,7 +364,7 @@ section:last-child { border-bottom: none; }
 
 .timeline-date {
   font-size: 0.82em;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   letter-spacing: 1px;
   line-height: 1.4;
   margin-bottom: 4px;
@@ -392,7 +399,7 @@ section:last-child { border-bottom: none; }
   background: none;
   border: none;
   padding: 0;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   font-family: var(--mono);
   font-size: 0.8em;
   letter-spacing: 1px;
@@ -426,7 +433,7 @@ section:last-child { border-bottom: none; }
 
 .timeline-details li::before {
   content: '// ';
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
 }
 
 /* ##### SKILLS ##### */
@@ -434,13 +441,13 @@ section:last-child { border-bottom: none; }
 .skills-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
 }
 
 .skill-cat {
   padding: 1rem 1.5rem;
   background: var(--bg2);
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
   transition: background 0.2s;
 }
 
@@ -478,7 +485,7 @@ section:last-child { border-bottom: none; }
 .skill-bar-wrap {
   flex: 1;
   height: 2px;
-  background: var(--fg-dimmer);
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -496,7 +503,7 @@ section:last-child { border-bottom: none; }
 .projects-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
 }
 
 .project-item {
@@ -505,7 +512,7 @@ section:last-child { border-bottom: none; }
   gap: 1.5rem;
   align-items: start;
   padding: 1.4rem 1.5rem;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
   transition: background 0.15s;
   text-decoration: none;
   color: inherit;
@@ -517,13 +524,13 @@ section:last-child { border-bottom: none; }
 .project-num {
   font-family: var(--vt);
   font-size: clamp(38px, 4.2vw, 58px);
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   line-height: 1;
   user-select: none;
   transition: color 0.15s;
 }
 
-.project-item:hover .project-num { color: var(--red-dim); }
+.project-item:hover .project-num { color: var(--red-soft); }
 
 .project-title {
   font-size: 1em;
@@ -544,18 +551,18 @@ section:last-child { border-bottom: none; }
 
 .tag {
   font-size: 0.72em;
-  color: var(--fg-dimmer);
-  border: 1px solid var(--fg-dimmer);
+  color: var(--fg-muted);
+  border: 1px solid var(--line);
   padding: 1px 6px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-.tag.red { color: var(--red-dim); border-color: var(--red-dim); }
+.tag.red { color: var(--red-soft); border-color: var(--red-dim); }
 
 .project-arrow {
   font-size: 1em;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   transition: color 0.15s, transform 0.15s;
   align-self: center;
 }
@@ -580,7 +587,7 @@ section:last-child { border-bottom: none; }
 .misc-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
 }
 
 .misc-item {
@@ -589,7 +596,7 @@ section:last-child { border-bottom: none; }
   gap: 2rem;
   align-items: start;
   padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
   background: var(--bg2);
   transition: background 0.15s;
 }
@@ -606,7 +613,7 @@ section:last-child { border-bottom: none; }
 .misc-icon {
   font-family: var(--vt);
   font-size: 1.5rem;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   white-space: nowrap;
 }
 
@@ -635,7 +642,7 @@ section:last-child { border-bottom: none; }
 .contact-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
 }
 
 .contact-item {
@@ -643,7 +650,7 @@ section:last-child { border-bottom: none; }
   align-items: center;
   gap: 12px;
   padding: 0.9rem 1.5rem;
-  border-bottom: 1px solid var(--fg-dimmer);
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--fg-dim);
   font-size: 0.93em;
@@ -666,14 +673,14 @@ section:last-child { border-bottom: none; }
 /* ##### FOOTER ##### */
 
 footer {
-  border-top: 1px solid var(--fg-dimmer);
+  border-top: 1px solid var(--line);
   padding: 1.75rem 0;
   text-align: center;
 }
 
 .footer-text {
   font-size: 0.72em;
-  color: var(--fg-dimmer);
+  color: var(--fg-muted);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -763,7 +770,7 @@ footer {
 
 .modal-box {
   background: var(--bg);
-  border: 1px solid var(--fg-dimmer);
+  border: 1px solid var(--line);
   width: min(500px, 90vw);
   box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   transform: translateY(20px);
@@ -775,7 +782,7 @@ footer {
 }
 
 .modal-header {
-  background: var(--fg-dimmer);
+  background: var(--fg-muted);
   padding: 5px 12px;
   display: flex;
   justify-content: space-between;
@@ -830,7 +837,7 @@ footer {
 
 .modal-list li::before {
   content: " > ";
-  color: var(--red-dim);
+  color: var(--red-soft);
   font-size: 1em;
 }
 
@@ -842,3 +849,52 @@ footer {
 }
 
 .modal-footer .btn { margin: 0; flex: 1; justify-content: center; min-width: 140px; }
+
+/* ##### FOCUS CLAVIER ##### */
+
+/* :focus-visible ne s'affiche qu'au clavier*/
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Navigateurs sans :focus-visible : on garde au moins un focus visible */
+:focus:not(:focus-visible) { outline: none; }
+
+/* ##### MOUVEMENT REDUIT ##### */
+
+/* Respecte le reglage systeme : coupe grain, glitch, blink, pulse et fade-ins */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  /* Le grain reste visible mais fige : plus de repaint continu */
+  body::after { animation: none; }
+
+  .fade-in { opacity: 1; transform: none; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ##### BANNIERE SANS JS ##### */
+
+.noscript-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(1000px, 92vw);
+  margin: 1.25rem auto 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--amber);
+  background: rgba(212, 160, 23, 0.07);
+  color: var(--fg);
+  font-size: 0.85em;
+  line-height: 1.7;
+}
+
+.noscript-banner strong { color: var(--amber); letter-spacing: 1px; }
+.noscript-icon { color: var(--amber); flex-shrink: 0; }

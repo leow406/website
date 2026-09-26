@@ -10,15 +10,32 @@
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      /* Sans JS, IntersectionObserver ne passe jamais : on annule l'etat initial masque */
+      .fade-in { opacity: 1; transform: none; }
+    </style>
+  </noscript>
 </head>
 
 <body>
+
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      <span class="noscript-icon">[!]</span>
+      <span>
+        <strong>JavaScript est désactivé.</strong>
+        Le titre de la page, mon nom et l'adresse de contact sont encodés et ne peuvent pas s'afficher sans lui.
+        Merci d'activer JavaScript puis recharger la page pour voir le site complet.
+      </span>
+    </div>
+  </noscript>
 
   <header>
     <div class="header-inner">
       <a href="#" class="site-title">portfolio.exe<span class="cursor">_</span></a>
       <nav>
-        <a href="#about">À propos de moi</a>
+        <a href="#about">A propos de moi</a>
         <a href="#experience">Expérience</a>
         <a href="#skills">Compétences</a>
         <a href="#projects">Projets</a>
@@ -37,10 +54,10 @@
         <p class="hero-pre">// whoami</p>
         <h1 class="hero-name glitch" data-b64="V0VCRVJUIEzDiU8="></h1>
         <p class="hero-role">Etudiant en cybersécurité</p>
-        <div class="hero-status">
+        <!-- <div class="hero-status">
           <span class="status-dot"></span>
           En recherche d'alternance - 2026
-        </div>
+        </div> -->
         <p class="hero-bio">
           Étudiant en <span class="hl">BUT Réseaux et Télécommunications - Cybersécurité</span> à Aubière (63).
           Passionné d'informatique et de sécurité depuis l'âge de 14 ans - <span class="hl">pentest, analyse de
@@ -59,7 +76,7 @@
       <!-- ABOUT -->
       <section id="about" class="fade-in">
         <div class="section-header">
-          <span class="section-label">À propos de moi</span>
+          <h2 class="section-label">À propos de moi</h2>
           <div class="section-line"></div>
           <span class="section-num">01</span>
         </div>
@@ -69,7 +86,8 @@
             <ul>
               <li>Bachelor Universitaire et Technologique Réseaux et Télécommunications (Aubière, dans le 63)</li>
               <li>Année 1</li>
-              <li>Année 2 : En cours</li>
+              <li>Année 2</li>
+              <li>Année 3 : En cours</li>
             </ul>
           </div>
           <div class="about-block">
@@ -85,7 +103,7 @@
       <!-- EXPERIENCE -->
       <section id="experience" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Expérience</span>
+          <h2 class="section-label">Expérience</h2>
           <div class="section-line"></div>
           <span class="section-num">02</span>
         </div>
@@ -159,7 +177,7 @@
       <!-- SKILLS -->
       <section id="skills" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Compétences</span>
+          <h2 class="section-label">Compétences</h2>
           <div class="section-line"></div>
           <span class="section-num">03</span>
         </div>
@@ -170,20 +188,20 @@
             <div class="skill-cat-inner">
               <div class="skill-item">
                 <span class="skill-name">Pentest</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Pentest">
+                  <div class="skill-bar high" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Configuration</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:65%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Configuration">
+                  <div class="skill-bar mid" style="width:65%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Infrastructure</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:65%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Infrastructure">
+                  <div class="skill-bar mid" style="width:65%" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -194,26 +212,26 @@
             <div class="skill-cat-inner">
               <div class="skill-item">
                 <span class="skill-name">Linux</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Linux">
+                  <div class="skill-bar high" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Windows / AD</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:75%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Windows / AD">
+                  <div class="skill-bar mid" style="width:75%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">VMs / ESXi</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="VMs / ESXi">
+                  <div class="skill-bar mid" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Administration Système</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Administration Système">
+                  <div class="skill-bar mid" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -224,20 +242,20 @@
             <div class="skill-cat-inner">
               <div class="skill-item">
                 <span class="skill-name">Architecture réseau</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Architecture réseau">
+                  <div class="skill-bar mid" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Fonctionnement réseau</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:80%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Fonctionnement réseau">
+                  <div class="skill-bar mid" style="width:80%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Matériel réseau</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:90%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Matériel réseau">
+                  <div class="skill-bar high" style="width:90%" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -248,44 +266,44 @@
             <div class="skill-cat-inner">
               <div class="skill-item">
                 <span class="skill-name">Python</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:70%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Python">
+                  <div class="skill-bar mid" style="width:70%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">HTML</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:90%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML">
+                  <div class="skill-bar high" style="width:90%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">CSS</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:90%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="CSS">
+                  <div class="skill-bar high" style="width:90%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">Bash</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar mid" style="width:70%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Bash">
+                  <div class="skill-bar mid" style="width:70%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">PHP</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar low" style="width:60%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="PHP">
+                  <div class="skill-bar low" style="width:60%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">JS</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar low" style="width:50%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="JS">
+                  <div class="skill-bar low" style="width:50%" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="skill-item">
                 <span class="skill-name">SQL</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar low" style="width:60%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="SQL">
+                  <div class="skill-bar low" style="width:60%" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -296,8 +314,8 @@
             <div class="skill-cat-inner">
               <div class="skill-item">
                 <span class="skill-name">Anglais</span>
-                <div class="skill-bar-wrap">
-                  <div class="skill-bar high" style="width:90%"></div>
+                <div class="skill-bar-wrap" role="meter" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Anglais">
+                  <div class="skill-bar high" style="width:90%" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -310,7 +328,7 @@
 
       <section id="projects" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Projets</span>
+          <h2 class="section-label">Projets</h2>
           <div class="section-line"></div>
           <span class="section-num">04</span>
         </div>
@@ -414,7 +432,7 @@
       <!-- MALWARE -->
       <section id="malware" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Malware</span>
+          <h2 class="section-label">Malware</h2>
           <div class="section-line"></div>
           <span class="section-num">05</span>
         </div>
@@ -446,7 +464,7 @@
       <!-- MISC -->
       <section id="misc" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Divers</span>
+          <h2 class="section-label">Divers</h2>
           <div class="section-line"></div>
           <span class="section-num">06</span>
         </div>
@@ -500,7 +518,7 @@
 
       <section id="contact" class="fade-in">
         <div class="section-header">
-          <span class="section-label">Me contacter</span>
+          <h2 class="section-label">Me contacter</h2>
           <div class="section-line"></div>
           <span class="section-num">07</span>
         </div>

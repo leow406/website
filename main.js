@@ -52,22 +52,31 @@ document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
 
 /*  Active nav link fix  */
 
-const sections  = Array.from(document.querySelectorAll('section[id]'));
-const navLinks  = document.querySelectorAll('nav a[href^="#"]');
-const headerH   = () => document.querySelector('header').offsetHeight;
+const sections = Array.from(document.querySelectorAll('section[id]'));
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+const headerEl = document.querySelector('header');
+
+// Positions mises en cache : les relire a chaque scroll forcait un recalcul
+// de layout (offsetHeight/offsetTop) a chaque frame.
+let navOffsets = [];
+let docHeight  = 0;
+
+function measureNav() {
+  const h = headerEl.offsetHeight;
+  navOffsets = sections.map(s => ({ id: s.id, top: s.offsetTop - h - 8 }));
+  docHeight  = document.documentElement.scrollHeight;
+}
 
 function updateNav() {
-  const scrollBottom = window.scrollY + window.innerHeight;
-  const docHeight    = document.documentElement.scrollHeight;
   let current = '';
 
-  // Si on est tout en bas de la page --> dernière section active
-  if (scrollBottom >= docHeight - 4) {
+  // Si on est tout en bas de la page --> derniere section active
+  if (window.scrollY + window.innerHeight >= docHeight - 4) {
     current = sections[sections.length - 1].id;
   } else {
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - headerH() - 8) current = s.id;
-    });
+    for (const o of navOffsets) {
+      if (window.scrollY >= o.top) current = o.id;
+    }
   }
 
   navLinks.forEach(a => {
@@ -75,7 +84,24 @@ function updateNav() {
   });
 }
 
-window.addEventListener('scroll', updateNav, { passive: true });
+// rAF : au plus un calcul par frame, meme si le scroll emet plus souvent
+let navTicking = false;
+function onNavScroll() {
+  if (navTicking) return;
+  navTicking = true;
+  requestAnimationFrame(() => { updateNav(); navTicking = false; });
+}
+
+window.addEventListener('scroll', onNavScroll, { passive: true });
+window.addEventListener('resize', () => { measureNav(); updateNav(); });
+
+// Remesure quand la hauteur du document change : chargement des polices,
+// images, et ouverture/fermeture de l'accordeon timeline.
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => { measureNav(); updateNav(); }).observe(document.body);
+}
+
+measureNav();
 updateNav();
 
 /*  Skill bars on scroll  */
